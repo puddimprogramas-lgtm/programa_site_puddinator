@@ -8,7 +8,7 @@ const fallbackLinks = [
   {title:"Instagram",description:"Novidades, bastidores e momentos.",url:"https://www.instagram.com/puddinatorr?jplx=MXJoMzQ2MnlvYTd0cw==",icon:"◎",sort_order:3},
   {title:"YouTube",description:"Vídeos, cortes e conteúdos.",url:"https://youtube.com/@puddinatorr",icon:"▶",sort_order:4},
   {title:"TikTok",description:"Clipes e vídeos rápidos.",url:"https://tiktok.com/@puddimnatorr",icon:"♪",sort_order:5},
-  {title:"Contato para parcerias",description:"Propostas, collabs e projetos.",url:"mailto:"+ (cfg.CONTACT_EMAIL || "seuemail@exemplo.com"),icon:"✉",sort_order:6}
+  {title:"Contato para parcerias",description:"Propostas, collabs e projetos.",url:"mailto:"+ (cfg.CONTACT_EMAIL || "puddimgames5@gmail.com"),icon:"✉",sort_order:6}
 ];
 let db = null;
 if (supabaseReady && window.supabase) db = window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
