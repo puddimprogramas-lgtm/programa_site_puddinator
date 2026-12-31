@@ -1,0 +1,47 @@
+PUDDINATORR — SITE PESSOAL + PAINEL ADMINISTRATIVO
+=================================================
+
+ARQUIVOS
+- index.html: página pública.
+- style.css: visual gamer preto/roxo neon.
+- app.js: exibe os links.
+- admin.html: painel administrativo.
+- admin.js: login e gerenciamento dos links.
+- config.js: URL, chave publicável e e-mail de contato.
+- supabase_schema.sql: tabelas e políticas de segurança.
+
+1) PERSONALIZAR OS LINKS
+Abra config.js e configure:
+- SUPABASE_URL: URL do projeto Supabase.
+- SUPABASE_ANON_KEY: chave publishable (ou anon antiga).
+- CONTACT_EMAIL: e-mail que receberá propostas.
+
+No Supabase:
+a) Crie um projeto.
+b) Copie Project URL e a chave publishable em Project Settings > API.
+c) Cole os valores em config.js.
+d) Abra SQL Editor e execute todo o conteúdo de supabase_schema.sql.
+
+2) CRIAR O ADMINISTRADOR
+a) No Supabase, entre em Authentication > Users.
+b) Crie um usuário com seu e-mail e senha.
+c) Copie o UUID desse usuário.
+d) No final de supabase_schema.sql, substitua COLE_O_UUID_DO_USUARIO pelo UUID real.
+e) Retire os dois traços do começo das linhas INSERT e execute o INSERT.
+Só esse usuário cadastrado em site_admins terá permissão de administrar os links.
+
+3) ADICIONAR OS LINKS INICIAIS
+Entre em admin.html, faça login e cadastre os endereços reais de:
+Discord, Twitch, Instagram, YouTube, TikTok e contato para parcerias.
+Use endereços completos, começando com https://. Para e-mail, use mailto:seuemail@dominio.com.
+
+4) TESTAR E PUBLICAR
+Teste index.html e admin.html em um servidor local ou hospedagem estática.
+Publique todos os arquivos juntos na mesma pasta em Netlify, Vercel ou GitHub Pages.
+Depois de publicar, acesse /admin.html para gerenciar os links.
+
+IMPORTANTE
+- Não coloque service_role nem chaves secretas no config.js.
+- O painel depende de conexão com Supabase e internet.
+- Os endereços de redes são exemplos/placeholder até você cadastrar os seus.
+- Se o Supabase ainda não estiver configurado, o site público mostra links de demonstração. Eles devem ser substituídos antes de divulgar o site.
