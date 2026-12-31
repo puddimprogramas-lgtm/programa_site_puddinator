@@ -7,7 +7,7 @@ const fallbackLinks = [
   {title:"Twitch",description:"Acompanhe as lives e chega no chat.",url:"https://twitch.tv/puddinatorr",icon:"◉",sort_order:2},
   {title:"Instagram",description:"Novidades, bastidores e momentos.",url:"https://instagram.com/SEU_USUARIO",icon:"◎",sort_order:3},
   {title:"YouTube",description:"Vídeos, cortes e conteúdos.",url:"https://youtube.com/@SEU_USUARIO",icon:"▶",sort_order:4},
-  {title:"TikTok",description:"Clipes e vídeos rápidos.",url:"https://tiktok.com/@SEU_USUARIO",icon:"♪",sort_order:5},
+  {title:"TikTok",description:"Clipes e vídeos rápidos.",url:"https://tiktok.com/@puddinatorr",icon:"♪",sort_order:5},
   {title:"Contato para parcerias",description:"Propostas, collabs e projetos.",url:"mailto:"+ (cfg.CONTACT_EMAIL || "seuemail@exemplo.com"),icon:"✉",sort_order:6}
 ];
 let db = null;
