@@ -1,23 +1,15 @@
 
 const cfg = window.PUDDINATORR_CONFIG || {};
 
-const CONTACT_EMAIL = "puddimgames5@gmail.com";
-
-const GMAIL_LINK =
-  "https://mail.google.com/mail/?view=cm&fs=1&to=" +
-  encodeURIComponent(CONTACT_EMAIL);
-
 const supabaseReady = cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY &&
-  !cfg.SUPABASE_URL.includes("COLE_AQUI") &&
-  !cfg.SUPABASE_ANON_KEY.includes("COLE_AQUI");
+  !cfg.SUPABASE_URL.includes("COLE_AQUI") && !cfg.SUPABASE_ANON_KEY.includes("COLE_AQUI");
 
 const icons = {
   Discord: "◈",
   Twitch: "◉",
   Instagram: "◎",
   YouTube: "▶",
-  TikTok: "♪",
-  "Contato para parcerias": "✉"
+  TikTok: "♪"
 };
 
 const fallbackLinks = [
@@ -55,13 +47,6 @@ const fallbackLinks = [
     url: "https://tiktok.com/@puddimnatorr",
     icon: "♪",
     sort_order: 5
-  },
-  {
-    title: "Contato para parcerias",
-    description: "Propostas, collabs e projetos.",
-    url: puddimgames5@gmail.com,
-    icon: "✉",
-    sort_order: 6
   }
 ];
 
@@ -77,7 +62,6 @@ if (supabaseReady && window.supabase) {
 function safeUrl(url) {
   try {
     const u = new URL(url);
-
     return ["https:", "http:", "mailto:"].includes(u.protocol)
       ? u.href
       : "#";
@@ -88,9 +72,6 @@ function safeUrl(url) {
 
 function renderLinks(links) {
   const grid = document.getElementById("linkGrid");
-
-  if (!grid) return;
-
   grid.innerHTML = "";
 
   const sorted = [...links].sort(
@@ -98,23 +79,14 @@ function renderLinks(links) {
   );
 
   if (!sorted.length) {
-    grid.innerHTML =
-      '<div class="empty">Nenhum link publicado ainda. Volte em breve!</div>';
+    grid.innerHTML = '<div class="empty">Nenhum link publicado ainda. Volte em breve!</div>';
     return;
   }
 
   sorted.forEach(item => {
     const a = document.createElement("a");
-
     a.className = "link-card";
-
-    // Garante que o contato de parcerias use o Gmail correto.
-    const itemUrl =
-      item.title === "Contato para parcerias"
-        ? GMAIL_LINK
-        : item.url;
-
-    a.href = safeUrl(itemUrl);
+    a.href = safeUrl(item.url);
 
     if (!a.href.endsWith("#") && !a.href.startsWith("mailto:")) {
       a.target = "_blank";
@@ -141,7 +113,6 @@ function renderLinks(links) {
     arrow.textContent = "↗";
 
     a.append(icon, copy, arrow);
-
     grid.appendChild(a);
   });
 }
@@ -161,21 +132,6 @@ async function loadLinks() {
   renderLinks(error || !data ? fallbackLinks : data);
 }
 
-// Atualiza o ano do rodapé.
-const yearElement = document.getElementById("year");
+document.getElementById("year").textContent = new Date().getFullYear();
 
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
-
-// Configura o botão da seção "Parcerias e projetos".
-const contactButton = document.getElementById("contactButton");
-
-if (contactButton) {
-  contactButton.href = GMAIL_LINK;
-  contactButton.target = "_blank";
-  contactButton.rel = "noopener noreferrer";
-}
-
-// Carrega os links.
 loadLinks();
