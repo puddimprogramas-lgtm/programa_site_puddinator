@@ -1,47 +1,52 @@
-PUDDINATORR — SITE PESSOAL + PAINEL ADMINISTRATIVO
-=================================================
+PUDDINATORR — SITE PESSOAL (2 PORTÕES) + PAINEL ADMINISTRATIVO
+==============================================================
 
 ARQUIVOS
-- index.html: página pública.
-- style.css: visual gamer preto/roxo neon.
-- app.js: exibe os links.
-- admin.html: painel administrativo.
-- admin.js: login e gerenciamento dos links.
-- config.js: URL, chave publicável e e-mail de contato.
-- supabase_schema.sql: tabelas e políticas de segurança.
+- index.html: página inicial com 2 opções (Lives & Games / Profissional & Dev).
+- lives.html: página de lives e games (Twitch, TikTok, Instagram, YouTube, Discord).
+- profissional.html: página profissional (Portfólio, GitHub, WhatsApp, Instagram, LinkedIn, Jogos, E-mail).
+- style.css: visual gamer preto/roxo neon (lives) e ciano/azul (profissional).
+- app.js: exibe os links da página de lives.
+- professional.js: exibe os links da página profissional.
+- admin.html / admin.js: painel administrativo (com seletor Lives / Profissional).
+- config.js: URL e chave do Supabase, e-mail de contato e links profissionais.
+- supabase_schema.sql: tabelas e políticas de segurança (public_links e professional_links).
 
-1) PERSONALIZAR OS LINKS
-Abra config.js e configure:
-- SUPABASE_URL: URL do projeto Supabase.
-- SUPABASE_ANON_KEY: chave publishable (ou anon antiga).
-- CONTACT_EMAIL: e-mail que receberá propostas.
+1) PERSONALIZAR OS LINKS PROFISSIONAIS
+Abra config.js e troque:
+- PORTFOLIO_URL: link do seu portfólio.
+- GITHUB_URL: link do seu GitHub.
+- INSTAGRAM_PRO_URL: link do Instagram profissional.
+- WHATSAPP_NUMBER: seu número com 55 na frente, só números (ex.: 5511999998888).
+- WHATSAPP_MESSAGE: mensagem que já vem preenchida no WhatsApp.
+- LINKEDIN_URL: link do seu LinkedIn.
+- ITCH_URL: link da sua página de jogos (itch.io, por exemplo).
 
-No Supabase:
-a) Crie um projeto.
+Esses links são os padrões. Se o Supabase estiver configurado, o site usa
+os links da tabela professional_links, que você gerencia pelo painel.
+
+2) SUPABASE (painel administrativo)
+a) Crie um projeto no Supabase.
 b) Copie Project URL e a chave publishable em Project Settings > API.
-c) Cole os valores em config.js.
+c) Cole os valores em config.js (SUPABASE_URL e SUPABASE_ANON_KEY).
 d) Abra SQL Editor e execute todo o conteúdo de supabase_schema.sql.
 
-2) CRIAR O ADMINISTRADOR
+3) CRIAR O ADMINISTRADOR
 a) No Supabase, entre em Authentication > Users.
 b) Crie um usuário com seu e-mail e senha.
 c) Copie o UUID desse usuário.
-d) No final de supabase_schema.sql, substitua COLE_O_UUID_DO_USUARIO pelo UUID real.
-e) Retire os dois traços do começo das linhas INSERT e execute o INSERT.
-Só esse usuário cadastrado em site_admins terá permissão de administrar os links.
+d) No final de supabase_schema.sql, substitua COLE_O_UUID_DO_USUARIO pelo UUID real,
+   retire os dois traços do começo das linhas INSERT e execute o INSERT.
 
-3) ADICIONAR OS LINKS INICIAIS
-Entre em admin.html, faça login e cadastre os endereços reais de:
-Discord, Twitch, Instagram, YouTube, TikTok e contato para parcerias.
-Use endereços completos, começando com https://. Para e-mail, use mailto:seuemail@dominio.com.
+4) ADICIONAR OS LINKS NO PAINEL
+Entre em admin.html, faça login e escolha no seletor se está editando
+"Lives & Games" ou "Profissional & Dev".
 
-4) TESTAR E PUBLICAR
-Teste index.html e admin.html em um servidor local ou hospedagem estática.
+5) TESTAR E PUBLICAR
 Publique todos os arquivos juntos na mesma pasta em Netlify, Vercel ou GitHub Pages.
 Depois de publicar, acesse /admin.html para gerenciar os links.
 
 IMPORTANTE
 - Não coloque service_role nem chaves secretas no config.js.
-- O painel depende de conexão com Supabase e internet.
-- Os endereços de redes são exemplos/placeholder até você cadastrar os seus.
-- Se o Supabase ainda não estiver configurado, o site público mostra links de demonstração. Eles devem ser substituídos antes de divulgar o site.
+- Se o Supabase ainda não estiver configurado, o site mostra os links padrão
+  (os da página profissional vêm do config.js e os da página de lives vêm do app.js).

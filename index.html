@@ -1,12 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080810">
-<meta name="description" content="Encontre as redes, lives e conteúdos de puddinatorr em um só lugar.">
-<title>puddinatorr | Links oficiais</title>
+<meta name="description" content="Escolha o modo: lives e games do puddinatorr ou o trabalho profissional em programação e jogos.">
+<title>puddinatorr | Escolha seu modo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -17,13 +16,13 @@
 <div class="ambient"></div>
 
 <header class="topbar shell">
-  <a class="wordmark" href="#">PUDDINATORR<span>_</span></a>
+  <a class="wordmark" href="index.html">PUDDINATORR<span>_</span></a>
   <span class="top-status"><i></i> ONLINE NO MODO GAME</span>
 </header>
 
 <main class="shell">
 
-  <section class="hero">
+  <section class="hero hub-hero">
 
     <div class="avatar-ring">
       <img
@@ -34,37 +33,33 @@
       >
     </div>
 
-    <p class="kicker">PLAYER • CREATOR • COMMUNITY</p>
+    <p class="kicker">PLAYER • CREATOR • DEVELOPER</p>
 
-    <h1>Salve, eu sou <span>puddinatorr</span><b>.</b></h1>
+    <h1>Escolha seu <span>modo</span><b>.</b></h1>
 
     <p class="intro">
-      Lives, resenha, vídeos e projetos. Escolha sua plataforma e cola comigo!
+      Quer me ver jogando ou quer trabalhar comigo? Escolha o portal que combina com você.
     </p>
-
-    <a class="primary-cta" id="twitchHero" href="https://twitch.tv/" target="_blank" rel="noopener">
-      <span>▶</span> Acompanhar as lives
-    </a>
-
-    <div class="scroll-hint">
-      SCROLL PARA EXPLORAR <span>↓</span>
-    </div>
 
   </section>
 
-  <section class="links-section">
+  <section class="hub-options">
 
-    <div class="section-title">
-      <div>
-        <p class="kicker">PORTAL DE ACESSO</p>
-        <h2>Me encontre <em>online.</em></h2>
-      </div>
-      <span class="section-count">01 / LINKS</span>
-    </div>
+    <a class="mode-card mode-game" href="lives.html">
+      <span class="mode-tag">MODO 01</span>
+      <span class="mode-icon">◉</span>
+      <h2>Lives &amp; Games</h2>
+      <p>Twitch, TikTok, Instagram, YouTube e Discord. Tudo das lives, dos jogos e da resenha.</p>
+      <span class="mode-cta">Entrar nas lives ↗</span>
+    </a>
 
-    <div id="linkGrid" class="link-grid">
-      <div class="loading">Carregando meus links...</div>
-    </div>
+    <a class="mode-card mode-pro" href="profissional.html">
+      <span class="mode-tag">MODO 02</span>
+      <span class="mode-icon">&lt;/&gt;</span>
+      <h2>Profissional &amp; Dev</h2>
+      <p>Portfólio, GitHub, meus jogos e contato para parcerias, freelas e projetos.</p>
+      <span class="mode-cta">Ver meu trabalho ↗</span>
+    </a>
 
   </section>
 
@@ -76,9 +71,9 @@
   <a href="admin.html">Área administrativa</a>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>

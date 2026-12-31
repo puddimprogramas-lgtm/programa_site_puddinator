@@ -3,10 +3,14 @@ const configured=cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.includes("COLE_AQUI")&&cfg.
 const $=id=>document.getElementById(id);let db=null;
 if(configured&&window.supabase)db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
 function msg(id,text){$(id).textContent=text}
-function showLogged(in){$("loginPanel").classList.toggle("hidden",in);$("dashboard").classList.toggle("hidden",!in);$("listPanel").classList.toggle("hidden",!in)}
+function showLogged(loggedIn){$("loginPanel").classList.toggle("hidden",loggedIn);$("dashboard").classList.toggle("hidden",!loggedIn);$("listPanel").classList.toggle("hidden",!loggedIn)}
 function clearForm(){$("linkForm").reset();$("linkId").value="";$("sort_order").value="1";$("is_active").checked=true;$("saveBtn").textContent="Salvar link";msg("formMsg","")}
+// Tabela escolhida no seletor: public_links (Lives & Games) ou professional_links (Profissional)
+function currentTable(){const sel=$("tableSel");return sel&&sel.value?sel.value:"public_links"}
+function clearList(){clearForm();loadList()}
+if($("tableSel"))$("tableSel").onchange=clearList;
 async function loadList(){
- const {data,error}=await db.from("public_links").select("*").order("sort_order");
+ const {data,error}=await db.from(currentTable()).select("*").order("sort_order");
  if(error){$("linkList").textContent="Erro ao carregar: "+error.message;return}
  $("linkList").innerHTML="";
  if(!data.length){$("linkList").textContent="Nenhum link cadastrado.";return}
@@ -20,12 +24,13 @@ async function loadList(){
  });
 }
 function editItem(x){$("linkId").value=x.id;$("title").value=x.title;$("description").value=x.description||"";$("url").value=x.url;$("icon").value=x.icon||"";$("sort_order").value=x.sort_order||1;$("is_active").checked=!!x.is_active;$("saveBtn").textContent="Atualizar link";window.scrollTo({top:0,behavior:"smooth"})}
-async function deleteItem(x){if(!confirm('Excluir "'+x.title+'"?'))return;const {error}=await db.from("public_links").delete().eq("id",x.id);if(error)alert(error.message);else loadList()}
+async function deleteItem(x){if(!confirm('Excluir "'+x.title+'"?'))return;const {error}=await db.from(currentTable()).delete().eq("id",x.id);if(error)alert(error.message);else loadList()}
 $("loginBtn").onclick=async()=>{if(!db){msg("loginMsg","Configure a URL e a chave publicável no arquivo config.js primeiro.");return}const {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){msg("loginMsg",error.message);return}showLogged(true);loadList()};
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();showLogged(false)};
 $("clearBtn").onclick=clearForm;
 $("linkForm").onsubmit=async e=>{e.preventDefault();if(!db)return;const id=$("linkId").value;const item={title:$("title").value.trim(),description:$("description").value.trim(),url:$("url").value.trim(),icon:$("icon").value.trim()||"✦",sort_order:Number($("sort_order").value)||1,is_active:$("is_active").checked};
- const result=id?await db.from("public_links").update(item).eq("id",id):await db.from("public_links").insert(item);
+ const table=currentTable();
+ const result=id?await db.from(table).update(item).eq("id",id):await db.from(table).insert(item);
  if(result.error){msg("formMsg","Não foi possível salvar: "+result.error.message);return}
  msg("formMsg","Link salvo com sucesso!");clearForm();loadList();
 };
