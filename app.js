@@ -59,7 +59,7 @@ const fallbackLinks = [
   {
     title: "Contato para parcerias",
     description: "Propostas, collabs e projetos.",
-    url: GMAIL_LINK,
+    url: puddimgames5@gmail.com,
     icon: "✉",
     sort_order: 6
   }
