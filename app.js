@@ -4,7 +4,7 @@ const supabaseReady = cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY &&
 const icons = {Discord:"◈",Twitch:"◉",Instagram:"◎",YouTube:"▶",TikTok:"♪","Contato para parcerias":"✉"};
 const fallbackLinks = [
   {title:"Discord",description:"Entre na comunidade e venha trocar ideia.",url:"https://discord.gg/SEU_CONVITE",icon:"◈",sort_order:1},
-  {title:"Twitch",description:"Acompanhe as lives e chega no chat.",url:"https://twitch.tv/SEU_USUARIO",icon:"◉",sort_order:2},
+  {title:"Twitch",description:"Acompanhe as lives e chega no chat.",url:"https://twitch.tv/puddinatorr",icon:"◉",sort_order:2},
   {title:"Instagram",description:"Novidades, bastidores e momentos.",url:"https://instagram.com/SEU_USUARIO",icon:"◎",sort_order:3},
   {title:"YouTube",description:"Vídeos, cortes e conteúdos.",url:"https://youtube.com/@SEU_USUARIO",icon:"▶",sort_order:4},
   {title:"TikTok",description:"Clipes e vídeos rápidos.",url:"https://tiktok.com/@SEU_USUARIO",icon:"♪",sort_order:5},
